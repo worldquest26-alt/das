@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Das Café | Exclusive Culinary Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- 1. LUXURY VARIABLES --- */
+        :root {
+            --bg-obsidian: #080808;
+            --bg-charcoal: #111111;
+            --accent-champagne: #E2CBA4;
+            --accent-bronze: #A68A6B;
+            --text-primary: #F4F0EC;
+            --text-secondary: #8C8A88;
+            --border-delicate: rgba(226, 203, 164, 0.1);
+            
+            /* Custom easing for high-end motion graphics feel */
+            --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: auto; /* Handled by JS for smoother feel */
+            background-color: var(--bg-obsidian);
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-obsidian);
+            overflow-x: hidden;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        h1, h2, h3, h4, .brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- 2. GLOBAL UTILITIES & EXCLUSIVE SPACING --- */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 10rem 5%; /* Massive breathing room */
+        }
+
+        .subtitle {
+            font-family: 'Manrope', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            font-size: 0.7rem;
+            color: var(--accent-bronze);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        /* Cinematic Image Containers */
+        .img-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.15); /* Starts scaled for parallax */
+            transition: transform 2s var(--ease-cinematic), filter 1.5s ease;
+            will-change: transform;
+            filter: brightness(0.7) contrast(1.1);
+        }
+
+        .img-wrapper.in-view img {
+            transform: scale(1);
+        }
+
+        /* Staggered Text Reveal */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s var(--ease-cinematic), transform 1.2s var(--ease-cinematic);
+        }
+
+        .reveal-text.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- 3. MINIMALIST NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: transparent;
+            transition: padding 0.8s var(--ease-cinematic), background 0.8s var(--ease-cinematic);
+        }
+
+        nav.scrolled {
+            padding: 1.2rem 5%;
+            background: rgba(8, 8, 8, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-delicate);
+        }
+
+        .brand {
+            font-size: 2.2rem;
+            letter-spacing: 0.05em;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            position: relative;
+            transition: color 0.4s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-champagne);
+        }
+
+        .btn-link {
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent-champagne);
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .btn-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: var(--accent-champagne);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.6s var(--ease-cinematic);
+        }
+
+        .btn-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* --- 4. CINEMATIC HERO --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: -5%; /* Prevent edge gaps during parallax */
+            background: url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=2000&auto=format&fit=crop') center/cover;
+            z-index: -2;
+            filter: brightness(0.4);
+            will-change: transform;
+        }
+
+        /* Subtle film grain overlay */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.05"/%3E%3C/svg%3E');
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 10vw, 8rem);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .hero p {
+            font-size: 0.9rem;
+            color: var(--accent-bronze);
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+        }
+
+        /* --- 5. EDITORIAL ABOUT SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 5fr 6fr;
+            gap: 8rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 2.5rem;
+            color: var(--text-primary);
+        }
+
+        .about-text h2 i {
+            color: var(--accent-bronze);
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            max-width: 90%;
+        }
+
+        .about-img {
+            height: 80vh;
+        }
+
+        /* --- 6. EDITORIAL MENU (No Cards) --- */
+        .menu-section {
+            background-color: var(--bg-charcoal);
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 8rem;
+        }
+
+        .menu-header h2 {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+        }
+
+        /* Asymmetric List Layout */
+        .menu-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            margin-bottom: 8rem;
+            border-bottom: 1px solid var(--border-delicate);
+            padding-bottom: 6rem;
+        }
+
+        .menu-item:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .menu-item:nth-child(even) {
+            direction: rtl; /* Flips the layout */
+        }
+
+        .menu-item:nth-child(even) > * {
+            direction: ltr; /* Keeps text reading left-to-right */
+        }
+
+        .menu-item-img {
+            height: 60vh;
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        .menu-item-text {
+            max-width: 450px;
+        }
+
+        .menu-item-text h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .menu-item-text .price {
+            font-family: 'Manrope', sans-serif;
+            color: var(--accent-bronze);
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .menu-item-text p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* --- 7. CINEMATIC GALLERY (Masonry Feel) --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item:nth-child(1) { grid-column: 1 / 8; height: 60vh; }
+        .gallery-item:nth-child(2) { grid-column: 8 / 13; height: 60vh; }
+        .gallery-item:nth-child(3) { grid-column: 1 / 6; height: 70vh; margin-top: -10vh; }
+        .gallery-item:nth-child(4) { grid-column: 6 / 13; height: 80vh; }
+
+        .gallery-item img:hover {
+            filter: brightness(1) contrast(1.1);
+            transform: scale(1.05); /* Subtle hover punch */
+        }
+
+        /* --- 8. MINIMALIST RESERVATION FORM --- */
+        .reservation-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-top: 1px solid var(--border-delicate);
+        }
+
+        .res-image {
+            background: url('https://images.unsplash.com/photo-1544148103-0773bf10d330?q=80&w=2070&auto=format&fit=crop') center/cover;
+            filter: grayscale(100%) brightness(0.4);
+        }
+
+        .res-form-wrapper {
+            padding: 10rem 15%;
+            background-color: var(--bg-charcoal);
+        }
+
+        .res-form-wrapper h2 {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .form-control {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding: 1rem 0;
+            color: var(--text-primary);
+            font-family: 'Manrope', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.5s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-bottom-color: var(--accent-champagne);
+        }
+
+        .form-group label {
+            position: absolute;
+            top: 1rem;
+            left: 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            pointer-events: none;
+            transition: all 0.4s var(--ease-out-expo);
+        }
+
+        .form-control:focus ~ label,
+        .form-control:valid ~ label {
+            top: -15px;
+            font-size: 0.7rem;
+            color: var(--accent-champagne);
+        }
+
+        /* Select styling override */
+        select.form-control {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+        select.form-control option { background: var(--bg-charcoal); color: var(--text-primary); }
+
+        .btn-submit {
+            background: transparent;
+            border: none;
+            color: var(--accent-champagne);
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-submit::after {
+            content: '→';
+            font-size: 1.2rem;
+            transition: transform 0.4s var(--ease-cinematic);
+        }
+
+        .btn-submit:hover { opacity: 0.8; }
+        .btn-submit:hover::after { transform: translateX(10px); }
+
+        /* --- 9. FOOTER --- */
+        footer {
+            padding: 6rem 5% 3rem;
+            text-align: center;
+            border-top: 1px solid var(--border-delicate);
+        }
+
+        .footer-brand {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .copyright {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        /* --- 10. RESPONSIVE & MOBILE OPTIMIZATION --- */
+        @media (max-width: 1024px) {
+            .about-grid, .menu-item { grid-template-columns: 1fr; gap: 4rem; }
+            .menu-item:nth-child(even) { direction: ltr; }
+            .menu-item-img { width: 100%; height: 50vh; margin-bottom: 2rem; }
+            .reservation-section { grid-template-columns: 1fr; }
+            .res-image { height: 40vh; }
+            .gallery-item:nth-child(n) { grid-column: 1 / -1; height: 50vh; margin-top: 0; }
+        }
+
+        /* --- MOBILE SPECIFIC OVERRIDES --- */
+        @media (max-width: 768px) {
+            /* 1. Global Spacing Reduction */
+            .container { padding: 4rem 5%; }
+            
+            /* 2. Typography Boosts */
+            body { font-size: 1.1rem; } /* Base font size increased */
+            
+            .subtitle { font-size: 0.85rem; letter-spacing: 0.15em; } /* More readable */
+            
+            /* 3. Hero Adjustments */
+            .hero h1 { 
+                font-size: clamp(3rem, 12vw, 4.5rem); /* Scaled up for mobile */
+                margin-bottom: 1rem;
+            }
+            .hero p { font-size: 1rem; letter-spacing: 0.2em; }
+            
+            /* 4. Navbar */
+            nav { padding: 1.5rem 5%; }
+            .brand { font-size: 1.8rem; }
+            .nav-links { display: none; } /* Kept hidden for clean mobile view */
+            
+            /* 5. About & Text Blocks */
+            .about-text h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+            .about-text p { font-size: 1.15rem; max-width: 100%; } /* Much larger body text */
+            .about-img { height: 50vh; }
+            
+            /* 6. Menu Section Compression */
+            .menu-header { margin-bottom: 4rem; }
+            .menu-item { gap: 1rem; margin-bottom: 5rem; padding-bottom: 4rem; }
+            .menu-item-text h3 { font-size: 2rem; }
+            .menu-item-text p { font-size: 1.1rem; line-height: 1.6; }
+            
+            /* 7. Reservation Form Sizing */
+            .res-form-wrapper { padding: 3rem 5%; }
+            .res-form-wrapper h2 { font-size: 2.5rem; }
+            .form-control { font-size: 1.1rem; padding: 1.2rem 0; } /* Bigger touch targets */
+            .form-group label { font-size: 1rem; top: 1.2rem; }
+            
+            /* Adjust floating label for mobile */
+            .form-control:focus ~ label,
+            .form-control:valid ~ label {
+                top: -10px;
+                font-size: 0.85rem;
+            }
+            
+            /* 8. Footer */
+            .footer-grid { flex-direction: column; gap: 2rem; }
+            .footer-col p { font-size: 1rem; }
+            .footer-brand { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="brand">Das Café</div>
+        <div class="nav-links">
+            <a href="#heritage">Heritage</a>
+            <a href="#menu">Signatures</a>
+            <a href="#gallery">Atmosphere</a>
+        </div>
+        <a href="#reservation" class="btn-link">Reserve</a>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-bg" id="hero-parallax"></div>
+        <div class="hero-content">
+            <span class="reveal-text" style="transition-delay: 0.2s;"><p>Est. Utah</p></span>
+            <h1 class="reveal-text" style="transition-delay: 0.4s;">A Modern<br>Heritage</h1>
+            <div class="reveal-text" style="transition-delay: 0.6s;">
+                <a href="#reservation" class="btn-link">Begin the Experience</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="heritage" class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <span class="subtitle reveal-text">The Philosophy</span>
+                <h2 class="reveal-text">Rooted in Tradition. <br><i>Elevated for Today.</i></h2>
+                <p class="reveal-text">Nestled in the historic heart of Spring City, Das Café represents a dialogue between authentic German-American heritage and refined, modern culinary execution.</p>
+                <p class="reveal-text">Every element—from the precise fermentation of our sauerkraut to the curated ambiance of our dining room—is orchestrated to transport our guests. It is not merely a meal; it is an immersion.</p>
+            </div>
+            <div class="about-img img-wrapper reveal-trigger">
+                <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=2070&auto=format&fit=crop" alt="Interior Details">
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section container">
+        <div class="menu-header reveal-text">
+            <span class="subtitle">Curated Offerings</span>
+            <h2>Signature Pairings</h2>
+        </div>
+
+        <div class="menu-list">
+            <div class="menu-item">
+                <div class="menu-item-img img-wrapper reveal-trigger">
+                    <img src="https://images.unsplash.com/photo-1528736235302-52922df5c122?q=80&w=2000&auto=format&fit=crop" alt="The Full Reuben">
+                </div>
+                <div class="menu-item-text reveal-text">
+                    <span class="subtitle">01 / Masterpiece</span>
+                    <h3>The Full Reuben</h3>
+                    <span class="price">$16.00</span>
+                    <p>Expertly carved pastrami, perfectly fermented sauerkraut, and melted Swiss cheese layered on artisan marble rye, finished with our house-made signature dressing.</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-img img-wrapper reveal-trigger">
+                    <img src="https://images.unsplash.com/photo-1590412200988-a436970781fa?q=80&w=2000&auto=format&fit=crop" alt="Bratwurst & Dill">
+                </div>
+                <div class="menu-item-text reveal-text">
+                    <span class="subtitle">02 / Authentic</span>
+                    <h3>Bratwurst & Dill</h3>
+                    <span class="price">$16.00</span>
+                    <p>Authentic, savory German bratwurst served alongside rich, creamy mashed potatoes and elevated with a refined, velvety mustard dill reduction.</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-img img-wrapper reveal-trigger">
+                    <img src="https://images.unsplash.com/photo-1621236378699-8597faa6aa1f?q=80&w=2000&auto=format&fit=crop" alt="Famous Carrot Cake">
+                </div>
+                <div class="menu-item-text reveal-text">
+                    <span class="subtitle">03 / Decadence</span>
+                    <h3>Carrot Cake</h3>
+                    <span class="price">$8.00</span>
+                    <p>Arguably the finest in the state. Intricately spiced, incredibly moist, and beautifully layered with a rich, velvety cream cheese frosting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="container" style="padding-top: 4rem;">
+        <div class="gallery-grid">
+            <div class="gallery-item img-wrapper reveal-trigger"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&auto=format&fit=crop" alt="Dining"></div>
+            <div class="gallery-item img-wrapper reveal-trigger"><img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?q=80&w=2070&auto=format&fit=crop" alt="Details"></div>
+            <div class="gallery-item img-wrapper reveal-trigger"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1974&auto=format&fit=crop" alt="Wine"></div>
+            <div class="gallery-item img-wrapper reveal-trigger"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=2070&auto=format&fit=crop" alt="Ambiance"></div>
+        </div>
+    </section>
+
+    <section id="reservation" class="reservation-section">
+        <div class="res-image"></div>
+        <div class="res-form-wrapper">
+            <span class="subtitle reveal-text">The Invitation</span>
+            <h2 class="reveal-text">Secure Your Table</h2>
+            
+            <form id="booking-form" class="reveal-text">
+                <div class="form-group">
+                    <input type="text" class="form-control" id="res-name" required>
+                    <label>Guest Name</label>
+                </div>
+                <div class="form-group">
+                    <input type="date" class="form-control" id="res-date" required style="color: transparent;" onfocus="this.style.color='var(--text-primary)'" onblur="if(!this.value)this.style.color='transparent'">
+                    <label>Date of Visit</label>
+                </div>
+                <div class="form-group">
+                    <select class="form-control" id="res-guests" required style="color: transparent;" onchange="this.style.color='var(--text-primary)'">
+                        <option value="" disabled selected></option>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5+">5+ Guests (Private Dining)</option>
+                    </select>
+                    <label>Party Size</label>
+                </div>
+                <button type="submit" class="btn-submit">Request via Concierge</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-brand brand">Das Café</div>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <p>33 N Main St,</p>
+                <p>Spring City, UT 84662</p>
+            </div>
+            <div class="footer-col">
+                <p>+1 435-462-7484</p>
+                <p>reservations@dascafe.com</p>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2026 Das Café. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Initial Hero Animations
+            setTimeout(() => {
+                document.querySelectorAll('.hero-content .reveal-text').forEach(el => {
+                    el.classList.add('active');
+                });
+            }, 100);
+
+            // 2. High-End Scroll Interactions (Intersection Observer)
+            const textReveals = document.querySelectorAll('.reveal-text:not(.hero-content .reveal-text)');
+            const imgWrappers = document.querySelectorAll('.reveal-trigger');
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -100px 0px"
+            };
+
+            const scrollObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    
+                    if (entry.target.classList.contains('reveal-text')) {
+                        entry.target.classList.add('active');
+                    }
+                    
+                    if (entry.target.classList.contains('reveal-trigger')) {
+                        entry.target.classList.add('in-view');
+                    }
+                    
+                    observer.unobserve(entry.target);
+                });
+            }, observerOptions);
+
+            textReveals.forEach(el => scrollObserver.observe(el));
+            imgWrappers.forEach(el => scrollObserver.observe(el));
+
+            // 3. Cinematic Smooth Parallax & Navbar Logic
+            const navbar = document.getElementById('navbar');
+            const heroBg = document.getElementById('hero-parallax');
+            const menuImages = document.querySelectorAll('.menu-item-img img');
+
+            // Use requestAnimationFrame for buttery smooth scrolling performance
+            let ticking = false;
+            
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        const scrollY = window.scrollY;
+                        
+                        // Navbar Blur
+                        if (scrollY > 50) {
+                            navbar.classList.add('scrolled');
+                        } else {
+                            navbar.classList.remove('scrolled');
+                        }
+
+                        // Hero Parallax
+                        if (scrollY < window.innerHeight) {
+                            heroBg.style.transform = `translate3d(0, ${scrollY * 0.4}px, 0)`;
+                        }
+
+                        // Menu Image Micro-Parallax
+                        menuImages.forEach(img => {
+                            const rect = img.getBoundingClientRect();
+                            // Only animate if in viewport
+                            if(rect.top < window.innerHeight && rect.bottom > 0) {
+                                const offset = (rect.top - window.innerHeight/2) * 0.05;
+                                img.style.transform = `translate3d(0, ${offset}px, 0) scale(1.05)`;
+                            }
+                        });
+                        
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            // 4. WhatsApp Concierge Flow
+            document.getElementById('booking-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('res-name').value;
+                const date = document.getElementById('res-date').value;
+                const guests = document.getElementById('res-guests').value;
+                
+                const message = `Hello Das Café Concierge,%0A%0AI would like to request a reservation.%0A%0A*Guest:* ${name}%0A*Date:* ${date}%0A*Party Size:* ${guests}%0A%0APlease confirm availability.`;
+                const waURL = `https://wa.me/14354627484?text=${message}`;
+                window.open(waURL, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
